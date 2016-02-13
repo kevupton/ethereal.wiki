@@ -31,3 +31,21 @@ The Ethereal model handles relationships a little bit differently. Instead of cr
         'balances' => array(self::HAS_MANY, Balance::class),
     );
 ```
+
+A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
+
+```php
+    array(
+        'relationship-name' => array(self::MORPH_TO, $name, $type, $id),
+        'relationship-name' => array(self::MORPH_MANY, $related, $name, $type, $id, $localKey),
+        'relationship-name' => array(self::MORPH_ONE, $related, $name, $type, $id, $localKey),
+        'relationship-name' => array(self::MORPH_TO_MANY, $related, $name, $table, $foreignKey, $otherKey, $inverse),
+        'relationship-name' => array(self::MORPH_BY_MANY, $related, $name, $table, $foreignKey, $otherKey),
+        'relationship-name' => array(self::BELONGS_TO, $related, $foreignKey, $otherKey, $relation),
+        'relationship-name' => array(self::BELONGS_TO_MANY, $related, $table, $foreignKey, $otherKey, $relation),
+        'relationship-name' => array(self::HAS_MANY, $related, $foreignKey, $localKey),
+        'relationship-name' => array(self::HAS_ONE, $related, $foreignKey, $localKey),
+        'relationship-name' => array(self::HAS_MANY_THROUGH, $related, $foreignKey, $localKey),
+        'relationship-name' => array(self::HAS_MANY_THROUGH_CUSTOM, $related, $foreignKey, $localKey),
+    )
+```
