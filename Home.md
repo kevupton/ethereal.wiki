@@ -1,6 +1,6 @@
 #**Table of contents**#
 
- -Ethereal
- -Repository
- -ResourceTrait
- -Json
+ - Ethereal
+ - Repository
+ - ResourceTrait
+ - Json
