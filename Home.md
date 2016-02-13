@@ -1,6 +1,6 @@
-#**Table of Contents**#
+##**Table of Contents**##
 
- - Ethereal
+ - [Ethereal](ethereal)
  - Repository
  - ResourceTrait
  - Json
