@@ -3,8 +3,11 @@
  - [Usage](#usage)
   - [Extending the Class](#extending-the-class)
   - [Validation](#validation)
+   - [Example](#val-example)
    - [Custom Validator](#custom-validator)
   - [Relationships](#relationships)
+   - [Example](#rel-example)
+   - [Arguments](#rel-arguments)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
 
@@ -22,6 +25,7 @@ Simply extend the Ethereal class instead of the Laravel Model class when creatin
 ####Validation####
 
 ####Relationships####
+#####<a id="rel-example"></a>Example#####
 The Ethereal model handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
 
 ```php
@@ -32,6 +36,7 @@ The Ethereal model handles relationships a little bit differently. Instead of cr
     );
 ```
 
+#####<a id="rel-arguments"></a>Arguments######
 A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
 
 ```php
@@ -49,3 +54,5 @@ A complete list of example relationships can be found below. It is basically the
         'relationship-name' => array(self::HAS_MANY_THROUGH_CUSTOM, $related, $foreignKey, $localKey),
     )
 ```
+
+There is one added 
