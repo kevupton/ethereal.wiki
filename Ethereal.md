@@ -2,14 +2,15 @@
 
 - [Extending the Class](#extending-the-class)
 - [Validation](#validation)
-  - [Example](#val-example)
+  - [Example](#example)
   - [Custom Validator](#custom-validator)
   - [Custom Rules](#custom-rules)
 - [Relationships](#relationships)
-  - [Example](#rel-example)
+  - [Example](#example-1)
   - [Arguments](#rel-arguments)
   - [Custom Has Many Through](#custom-has-many-through)
 - [Events](#events)
+  - [Example](#example-2)
 - [In Action](#in-action)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
@@ -27,12 +28,49 @@ Simply extend the Ethereal class instead of the Laravel Model class when creatin
 ##**Validation**##
 The Ethereal class will handle all of your validation before any insertion or updating of the database. 
 It requires that you define a set of rules in your class 
-###<a id="val-example"></a>Example###
+###Example###
+The rules must be declared in a static array within the Ethereal class, containing ` $id => $rules `.
+```php
+    public static $rules = array(
+        'payment_id' => 'required|integer',
+        'payment_type' => 'required|max:128',
+        'is_refund' => 'boolean',
+        'is_complete' => 'boolean',
+        'paid_amount' => 'numeric|min:0',
+        'currency_code' => 'max:7|exists:currencies,code',
+        'purchase_id' => 'required|foreign_int:purchases,id'
+    );
+```
+
+Then there are a couple of ways to determine whether you have errors or not. 
+The save method will return directly whether it was successful or not. If it returns false then there will be errors. 
+To retrieve the errors simply use the `$model->errors()` method.
+
+```php
+    $model = new Example($data);
+    if ($model->save()) {
+        //is success
+    } else {
+        //returns msg bad of errors.
+        $errors = $model->errors();
+    }
+```
+
+or 
+```php
+    $model = Example::create($data);
+    if ($model->hasErrors()) {
+        //is success
+    } else {
+        $errors = $model->errors();
+    }
+```
+
 ###Custom Validator###
 
 ##**Relationships**##
 The Ethereal model handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
-###<a id="rel-example"></a>Example###
+###<a id="rel-example">Example</a>###
 
 ```php
     public static $relationsData = array(
@@ -42,7 +80,7 @@ The Ethereal model handles relationships a little bit differently. Instead of cr
     );
 ```
 
-###<a id="rel-arguments"></a>Arguments####
+###<a id="rel-arguments">Arguments</a>####
 A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
 
 ```php
@@ -84,7 +122,16 @@ This relationship will allow a `player` to retrieve all the `games` played direc
 Ethereal will call specific functions when certain events are fired.
 
 - **beforeSave**
-    sdasdad
+- **afterSave**
+- **beforeCreate**
+- **afterCreate**
+
+###Example###
+```php
+    public function beforeSave() {
+        /** Code goes here... */
+    }
+```
 
 ##**In Action**##
 ```php
