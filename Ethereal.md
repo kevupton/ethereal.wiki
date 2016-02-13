@@ -9,7 +9,7 @@
   - [Example](#rel-example)
   - [Arguments](#rel-arguments)
   - [Custom Has Many Through](#custom-has-many-through)
-- [In Action](#In Action)
+- [In Action](#in-action)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
 
