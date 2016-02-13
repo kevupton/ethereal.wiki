@@ -1,13 +1,14 @@
 #**Ethereal**#
 
  - [Usage](#usage)
-  - [Extending the Class](#extending-the-class)
-  - [Validation](#validation)
-   - [Example](#val-example)
-   - [Custom Validator](#custom-validator)
-  - [Relationships](#relationships)
-   - [Example](#rel-example)
-   - [Arguments](#rel-arguments)
+   - [Extending the Class](#extending-the-class)
+   - [Validation](#validation)
+     - [Example](#val-example)
+     - [Custom Validator](#custom-validator)
+   - [Relationships](#relationships)
+     - [Example](#rel-example)
+     - [Arguments](#rel-arguments)
+     - [Custom Has Many Through](#custom-has-many-through)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
 
@@ -55,4 +56,21 @@ A complete list of example relationships can be found below. It is basically the
     )
 ```
 
-There is one added 
+#####Custom Has Many Through######
+This function has been added to enable a relationships between two tables on a dual primary key basis. Take this table structure example.
+```
+game
+    id - integer
+    name - string
+
+player
+    id - integer
+    name - string
+
+player_games
+    game_id - integer
+    player_id - integer
+    played_at - date
+```
+
+This relationship will allow a `player` to retrieve all the `games` played directly through a joiner table. 
