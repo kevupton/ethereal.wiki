@@ -9,6 +9,7 @@
   - [Example](#rel-example)
   - [Arguments](#rel-arguments)
   - [Custom Has Many Through](#custom-has-many-through)
+- [Events](#events)
 - [In Action](#in-action)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
@@ -78,6 +79,12 @@ player_games
 ```
 
 This relationship will allow a `player` to retrieve all the `games` played directly through a joiner table. 
+
+##**Events**##
+Ethereal will call specific functions when certain events are fired.
+
+- **beforeSave**
+    sdasdad
 
 ##**In Action**##
 ```php
