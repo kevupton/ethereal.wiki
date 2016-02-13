@@ -74,8 +74,7 @@ Ethereal allows you to build your own custom validation class and use for the va
 By default Ethereal uses its own `Kevupton\Ethereal\Validation\CustomValidator` class.
 
 ###Custom Rules###
-Ethereal comes with a few custom validation rules.
-
+Ethereal comes with a few custom validation rules. 
 
 ##**Relationships**##
 The Ethereal model handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
