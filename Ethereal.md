@@ -1,19 +1,19 @@
 #**Ethereal**#
 
- - [Usage](#usage)
-   - [Extending the Class](#extending-the-class)
-   - [Validation](#validation)
-     - [Example](#val-example)
-     - [Custom Validator](#custom-validator)
-   - [Relationships](#relationships)
-     - [Example](#rel-example)
-     - [Arguments](#rel-arguments)
-     - [Custom Has Many Through](#custom-has-many-through)
+- [Extending the Class](#extending-the-class)
+- [Validation](#validation)
+  - [Example](#val-example)
+  - [Custom Validator](#custom-validator)
+  - [Custom Rules](#custom-rules)
+- [Relationships](#relationships)
+  - [Example](#rel-example)
+  - [Arguments](#rel-arguments)
+  - [Custom Has Many Through](#custom-has-many-through)
+- [In Action](#In Action)
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
 
-##**Usage**##
-####Extending the Class####
+##**Extending the Class**##
 Simply extend the Ethereal class instead of the Laravel Model class when creating your models.
 ```php
     <?php namespace My\Namespace\Location;
@@ -23,11 +23,15 @@ Simply extend the Ethereal class instead of the Laravel Model class when creatin
     class Example extends Ethereal { }
 ```
 
-####Validation####
+##**Validation**##
+The Ethereal class will handle all of your validation before any insertion or updating of the database. 
+It requires that you define a set of rules in your class 
+###<a id="val-example"></a>Example###
+###Custom Validator###
 
-####Relationships####
-#####<a id="rel-example"></a>Example#####
+##**Relationships**##
 The Ethereal model handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
+###<a id="rel-example"></a>Example###
 
 ```php
     public static $relationsData = array(
@@ -37,7 +41,7 @@ The Ethereal model handles relationships a little bit differently. Instead of cr
     );
 ```
 
-#####<a id="rel-arguments"></a>Arguments######
+###<a id="rel-arguments"></a>Arguments####
 A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
 
 ```php
@@ -56,7 +60,7 @@ A complete list of example relationships can be found below. It is basically the
     )
 ```
 
-#####Custom Has Many Through######
+###Custom Has Many Through####
 This function has been added to enable a relationships between two tables on a dual primary key basis. Take this table structure example.
 ```
 game
@@ -74,3 +78,44 @@ player_games
 ```
 
 This relationship will allow a `player` to retrieve all the `games` played directly through a joiner table. 
+
+##**In Action**##
+```php
+<?php namespace My\Example\Namespace;
+
+use Kevupton\Ethereal\Models\Ethereal;
+
+class PaymentInfo extends Ethereal {
+    // table name
+	protected $table = 'payment_info';
+
+    // validation rules
+    public static $rules = array(
+        'payment_id' => 'required|integer',
+        'payment_type' => 'required|max:128',
+        'is_refund' => 'boolean',
+        'is_complete' => 'boolean',
+        'paid_amount' => 'numeric|min:0',
+        'currency_code' => 'max:7|exists:currencies,code',
+        'purchase_id' => 'required|foreign_int:purchases,id'
+    );
+
+    // relationships
+    public static $relationsData = array(
+        'payment' => array(self::MORPH_TO),
+        'currency' => array(self::BELONGS_TO, Currency::class, 'foreignKey' => 'currency_code', 'otherKey' => 'code'),
+        'purchase' => array(self::BELONGS_TO, Purchase::class)
+    );
+    
+    public function beforeSave() {
+        if ($this->isDirty('currency_code')) {
+            $this->currency_code = strtoupper($this->currency_code);
+        }
+    }
+
+    protected $fillable = array(
+        'payment_id', 'payment_type', 'is_refund', 'is_complete',
+        'paid_amount', 'currency_code', 'purchase_id'
+    );
+}
+```
