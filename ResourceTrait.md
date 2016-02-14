@@ -77,6 +77,7 @@ All methods correspond with the [Laravel Restfull Resource](https://laravel.com/
 There are two main events that fire on each resource method. These are:
 - **before{Method}**
 - **after{Method}**
+
 To implement, all you have to do is create a function in the controller with the appropriate name and it will fire.
 Example: 
 ```php
