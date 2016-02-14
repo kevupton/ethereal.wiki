@@ -6,6 +6,7 @@ This model is one of the cooler classes within the Ethereal package.
   - [The Models](#the-models)
 - [Usage](#usage)
   - [Saving and Creating](#saving-and-creating)
+  - [Variables](#variables)
 
 ##**How it Works**##
 The morphing ability within Laravel is quite cool. So what I have decided to do is extend that functionality even further to the Ethereal class. 
@@ -138,3 +139,20 @@ Example:
 
 ```
 If the action was a success this will have modified two database records at the same time. 
+
+#####Variables#####
+Accessing the attributes is as simple as requesting the name like a normal Laravel Model. 
+However in this case, the MorphModel can also access the parent scope attributes, returning those if requested too.
+Example:
+```php
+    $car = Car::find($id);
+    
+    $car->name;
+    //is equivalent as doing 
+    $car->dealer;
+    
+    //the parent attributes are accessible by the child.
+    
+    $car->name = 'tester'; 
+    $car->save(); // this will change the Product name field that is associated with that car.
+```
