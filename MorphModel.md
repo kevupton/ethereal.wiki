@@ -156,3 +156,12 @@ Example:
     $car->name = 'tester'; 
     $car->save(); // this will change the Product name field that is associated with that car.
 ```
+
+If you want to access the parent directly, all you have to do is use the class name as snakecase.
+Example:
+```php
+    $car->product instanceof Product::class == true
+
+    //or if the name of the class had more than one word: 
+    $car->product_test instanceof ProductTest::class == true
+``` 
