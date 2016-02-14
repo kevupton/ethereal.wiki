@@ -3,8 +3,9 @@ The resource trait is an extension to the Laravel Controller resource, allowing 
 
 - [Requirements](#requirements)
 - [Implementation](#implementation)
-- [Usage](#usage)
-
+- [Advanced Usage](#advanced-usage)
+  - [Events](#events)
+  - [Repositories](#repositories)
 ##*Requirements*##
 The **ResourceTrait** requires the [JsonTrait](#json)
 Example: (Added to the base controller which is extended by the resource controller)
@@ -68,7 +69,35 @@ class ProductController extends ResourceController
 {
     protected $class = Product::class;
 }
-
 ```
 
-##*Usage*##
+##*Advanced Usage*##
+All methods correspond with the [Laravel Restfull Resource](https://laravel.com/docs/5.1/controllers#restful-resource-controllers).
+#####Events#####
+There are two main events that fire on each resource method. These are:
+- **before{Method}**
+- **after{Method}**
+To implement, all you have to do is create a function in the controller with the appropriate name and it will fire.
+Example: 
+```php
+<?php
+
+namespace App\Http\Controllers\v1;
+
+use App\Http\Controllers\ResourceController;
+use My\Example\Namespace\Models\Product;
+use Illuminate\Http\Request;
+
+class ProductController extends ResourceController
+{
+    protected $class = Product::class;
+
+    protected function beforeShow(Request $request, $id) { //can have more arguments if you need. ($request, $id1, $id2, $id3)
+        //runs here
+    }
+
+    protected function afterShow(Request $request, $id) { 
+        //runs here
+    }
+}
+```
