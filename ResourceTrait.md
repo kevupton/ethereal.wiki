@@ -22,7 +22,7 @@ class BaseController extends Controller
 }
 ```
 ##*Implementation*##
-A simple example implementation would be as follows:
+An example implementation would be as follows:
 ```php
 <?php
 
@@ -47,7 +47,7 @@ class ResourceController extends BaseController
     }
 }
 ```
-Create a simple resource controller which defines resource functionality.
+Create a simple resource controller which defines resource functionality. By default the **ResourceTrait** requires a `getClass()` method which returns the class to use for the CRUD.
 
 Then just extend the `ResourceController.php` on each use:
 ```php
