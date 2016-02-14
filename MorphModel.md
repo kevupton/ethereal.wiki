@@ -2,6 +2,7 @@
 This model is one of the cooler classes within the Ethereal package. 
 
 - [How it Works](#how-it-works)
+  - [The Database](#the-database)
 
 
 ##**How it Works**##
@@ -11,6 +12,64 @@ The best way to describe how it works it to give you an example scenario.
 #####The Database#####
 Take this database structure example
 ```
-    products
-      - 
+products
+    id - integer
+    name - string
+    category - string
+    price - double
+    morph_id - integer
+    morph_type - string
+
+cars
+    id - integer
+    dealer - string
+    model - string
+
+bike
+    id - integer
+    wheel_type - string
+    nb_gears - date
+```
+
+In this example, the product can morph into both a car and a bike. So it could represent something of a shop selling bikes and cars. What this structure does is it allows to take the columns which are common in both and move them into one table. Preventing duplication of structure, allowing for future modifications to be effortless.
+
+#####The Models#####
+So lets build the Ethereal models and relationships for them. 
+
+To begin with we need to start with the `Product.php` class:
+```php
+<?php namespace My\Example\Namespace;
+
+use Kevupton\Ethereal\Models\Ethereal;
+
+class Product extends Ethereal {
+    // table name
+    protected $table = 'products';
+
+    // validation rules
+    public static $rules = array(
+        'name' => 'required',
+        'category' => 'required',
+        'price' => 'required|numeric',
+        'morph_id' => 'required|numeric',
+        'morph_type' => 'required'
+    );
+
+    // relationships
+    public static $relationsData = array(
+        'morph' => array(self::MORPH_TO),
+    );
+
+    protected $fillable = array(
+        'name', 'category', 'price', 'morph_id', 'morph_type'
+    );
+}
+```
+
+Take not of the `public static $relationsData`. This is what makes the morph model work. 
+
+Now lets create `Car.php` class:
+
+```php
+
 ```
