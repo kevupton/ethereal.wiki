@@ -3,5 +3,5 @@
  - [Ethereal](ethereal)
  - [MorphModel](morphmodel)
  - Repository
- - ResourceTrait
+ - [ResourceTrait](resource-trait)
  - Json
