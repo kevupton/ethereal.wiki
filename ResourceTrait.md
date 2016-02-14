@@ -6,6 +6,8 @@ The resource trait is an extension to the Laravel Controller resource, allowing 
 - [Advanced Usage](#advanced-usage)
   - [Events](#events)
   - [Repositories](#repositories)
+  - [Main Logic](#main-logic)
+  - [Error Messages](#error-messages)
 
 ##*Requirements*##
 The **ResourceTrait** requires the [JsonTrait](#json)
