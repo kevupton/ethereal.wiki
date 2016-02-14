@@ -23,6 +23,11 @@ class BaseController extends Controller
 ```
 ##*Implementation*##
 An example implementation would be as follows:
+#####Define the Route#####
+```php
+    Route::resource('product', 'ProductController']);
+```
+#####Define a parent Controller######(optional)
 ```php
 <?php
 
@@ -49,6 +54,7 @@ class ResourceController extends BaseController
 ```
 Create a simple resource controller which defines resource functionality. By default the **ResourceTrait** requires a `getClass()` method which returns the class to use for the CRUD.
 
+#####Define your Controller#####
 Then just extend the `ResourceController.php` on each use:
 ```php
 <?php
