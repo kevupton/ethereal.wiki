@@ -5,7 +5,7 @@ This model is one of the cooler classes within the Ethereal package.
   - [The Database](#the-database)
   - [The Models](#the-models)
 - [Usage](#usage)
-  - [Save](#save)
+  - [Saving and Creating](#saving-and-creating)
 
 ##**How it Works**##
 The morphing ability within Laravel is quite cool. So what I have decided to do is extend that functionality even further to the Ethereal class. 
@@ -104,5 +104,37 @@ The main fields in this example are: `$morphBy` `$morphTable` and `$morphModel`.
 
 ##**Usage**##
 Now that we have our models and database created, we can use the morph code to do anything a normal model could do, but have it apply to both parent and child.
+#####Saving and Creating#####
 Example:
-#####Save#####
+```php
+
+    $input = array(
+        'name' => 'test',
+        'price' => 10,
+        'category' => 'second-hand',
+        'dealer' => 'john\'s cars',
+        'model' => 'Ford Falcon'
+    );
+
+    $car = Car::create($input);
+    $car1 = new Car($input);
+    /**
+     * The MorphModel will merge the validation requirements of the parent
+     * and child then check if it passes.
+     */
+    if ($car1->save() || $car->hasErrors()) {
+        /**
+         * Passed on parent and child validation.
+         * Successfully created two database records. One in the Products table, then one in
+         * the car table.
+         */
+    } else {
+        /**
+         * The morph model will return the errors from both the Product model and
+         * Car model.
+         */
+        $errors = $car->errors();
+    }
+
+```
+If the action was a success this will have modified two database records at the same time. 
