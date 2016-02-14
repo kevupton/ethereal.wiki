@@ -27,7 +27,7 @@ An example implementation would be as follows:
 ```php
     Route::resource('product', 'ProductController']);
 ```
-#####Define a parent Controller######(optional)
+#####Define a parent Controller(optional)######
 ```php
 <?php
 
