@@ -103,3 +103,6 @@ class ProductController extends ResourceController
     }
 }
 ```
+
+#####Main Logic#####
+Modifying the main logic which runs the 
