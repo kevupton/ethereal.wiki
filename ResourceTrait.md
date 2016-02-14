@@ -1,6 +1,22 @@
-#**Resource Trait**#
+#**ResourceTrait**#
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
+##*Requirements*##
+The **ResourceTrait** requires the [JsonTrait](#json)
+Example: (Added to the base controller which is extended by the resource controller)
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Kevupton\Ethereal\Traits\Controller\JsonTrait;
+use Laravel\Lumen\Routing\Controller;
+
+class BaseController extends Controller
+{
+    use JsonTrait;
+}
+```
 ##*Implementation*##
 A simple example implementation would be as follows:
 ```php
