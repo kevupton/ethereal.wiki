@@ -1,6 +1,10 @@
 #**ResourceTrait**#
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
+- [Requirements](#requirements)
+- [Implementation](#implementation)
+- [Usage](#usage)
+
 ##*Requirements*##
 The **ResourceTrait** requires the [JsonTrait](#json)
 Example: (Added to the base controller which is extended by the resource controller)
@@ -60,3 +64,5 @@ class ProductController extends ResourceController
 }
 
 ```
+
+##*Usage*##
