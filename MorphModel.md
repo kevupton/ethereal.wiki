@@ -3,7 +3,9 @@ This model is one of the cooler classes within the Ethereal package.
 
 - [How it Works](#how-it-works)
   - [The Database](#the-database)
-
+  - [The Models](#the-models)
+- [Usage](#usage)
+  - [Save](#save)
 
 ##**How it Works**##
 The morphing ability within Laravel is quite cool. So what I have decided to do is extend that functionality even further to the Ethereal class. 
@@ -80,7 +82,7 @@ class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
     protected $table = 'cars';
 
     //MorphModel required fields
-    protected $morphBy = 'morph'; //the table column that it is morphed on
+    protected $morphBy = 'morph'; //the table column that it is morphed on example morph_id morph_type
     protected $morphTable = 'products'; //the name of the parent table
     protected $morphModel = Product::class; //the class of the parent table
 
@@ -98,3 +100,9 @@ class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
 ```
 
 The main fields in this example are: `$morphBy` `$morphTable` and `$morphModel`. These are the three properties that tell it where to link to.
+
+
+##**Usage**##
+Now that we have our models and database created, we can use the morph code to do anything a normal model could do, but have it apply to both parent and child.
+Example:
+#####Save#####
