@@ -71,5 +71,30 @@ Take not of the `public static $relationsData`. This is what makes the morph mod
 Now lets create `Car.php` class:
 
 ```php
+<?php namespace My\Example\Namespace;
 
+use Kevupton\Ethereal\Models\MorphModel;
+
+class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
+    // table name
+    protected $table = 'cars';
+
+    //MorphModel required fields
+    protected $morphBy = 'morph'; //the table column that it is morphed on
+    protected $morphTable = 'products'; //the name of the parent table
+    protected $morphModel = Product::class; //the class of the parent table
+
+    // validation rules
+    public static $rules = array(
+        'dealer' => 'required',
+        'model' => 'required'
+    );
+
+    // mass assignment white-list
+    protected $fillable = array( 
+        'dealer', 'model'    
+    );
+}
 ```
+
+The main fields in this example are: `$morphBy` `$morphTable` and `$morphModel`. These are the three properties that tell it where to link to.
