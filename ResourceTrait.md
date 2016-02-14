@@ -105,4 +105,17 @@ class ProductController extends ResourceController
 ```
 
 #####Main Logic#####
-Modifying the main logic which runs the 
+Modifying the main logic which runs each method.
+Create a method called **{method}Main** and place the logic in there.
+
+```php
+    protected function showMain(Request $request, $id) {
+       $this->json()->addErrors($this->getErrorMessage('not-found'));
+    }
+```
+
+#####Error Messages#####
+Creating custom error messages.
+```php
+
+```
