@@ -9,3 +9,4 @@ Find in detail the functionality of each specific class and how to use and imple
  - [Repository](repository)
  - [ResourceTrait](resourcetrait)
  - [JsonTrait](jsontrait)
+ - [Exception](exception)
