@@ -5,3 +5,4 @@
  - [Repository](repository)
  - [ResourceTrait](resourcetrait)
  - [JsonTrait](jsontrait)
+ - [Exception](exception)
