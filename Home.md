@@ -8,4 +8,4 @@ Find in detail the functionality of each specific class and how to use and imple
  - [MorphModel](morphmodel)
  - [Repository](repository)
  - [ResourceTrait](resourcetrait)
- - Json
+ - [JsonTrait](jsontrait)
