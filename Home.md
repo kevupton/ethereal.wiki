@@ -7,5 +7,5 @@ Find in detail the functionality of each specific class and how to use and imple
  - [Ethereal](ethereal)
  - [MorphModel](morphmodel)
  - [Repository](repository)
- - [ResourceTrait](resource-trait)
+ - [ResourceTrait](resourcetrait)
  - Json
