@@ -1,4 +1,4 @@
-#**MorphModel**##
+# MorphModel
 This model is one of the cooler classes within the Ethereal package. 
 
 - [How it Works](#how-it-works)
@@ -8,11 +8,11 @@ This model is one of the cooler classes within the Ethereal package.
   - [Saving and Creating](#saving-and-creating)
   - [Variables](#variables)
 
-##**How it Works**##
+## How it Works
 The morphing ability within Laravel is quite cool. So what I have decided to do is extend that functionality even further to the Ethereal class. 
 The best way to describe how it works it to give you an example scenario.
 
-#####The Database#####
+### The Database
 Take this database structure example
 ```
 products
@@ -36,7 +36,7 @@ bike
 
 In this example, the product can morph into both a car and a bike. So it could represent something of a shop selling bikes and cars. What this structure does is it allows to take the columns which are common in both and move them into one table. Preventing duplication of structure, allowing for future modifications to be effortless.
 
-#####The Models#####
+### The Models
 So lets build the Ethereal models and relationships for them. 
 
 To begin with we need to start with the `Product.php` class:
@@ -103,9 +103,11 @@ class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
 The main fields in this example are: `$morphBy` `$morphTable` and `$morphModel`. These are the three properties that tell it where to link to.
 
 
-##**Usage**##
+## Usage
 Now that we have our models and database created, we can use the morph code to do anything a normal model could do, but have it apply to both parent and child.
-#####Saving and Creating#####
+
+### Saving and Creating
+
 Example:
 ```php
 
@@ -140,7 +142,7 @@ Example:
 ```
 If the action was a success this will have modified two database records at the same time. 
 
-#####Variables#####
+### Variables
 Accessing the attributes is as simple as requesting the name like a normal Laravel Model. 
 However in this case, the MorphModel can also access the parent scope attributes, returning those if requested too.
 Example:
