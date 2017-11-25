@@ -15,7 +15,7 @@
 
 This is core class of the package. Extends Laravel Model package directly, providing some simple extra functionality to increase development.
 
-##**Extending the Class**##
+## Extending the Class
 Simply extend the Ethereal class instead of the Laravel Model class when creating your models.
 ```php
     <?php namespace My\Namespace\Location;
@@ -25,10 +25,12 @@ Simply extend the Ethereal class instead of the Laravel Model class when creatin
     class Example extends Ethereal { }
 ```
 
-##**Validation**##
+## Validation
 The Ethereal class will handle all of your validation before any insertion or updating of the database. 
 It requires that you define a set of rules in your class 
-###Example###
+
+### Example
+
 The rules must be declared in a static array within the Ethereal class, containing ` $id => $rules `.
 ```php
     public static $rules = array(
@@ -66,19 +68,20 @@ or
     }
 ```
 
-###Custom Validator###
+### Custom Validator
 Ethereal allows you to build your own custom validation class and use for the validation of the Ethereal. All that is required is that you declare a property called validator. For example.
 ```php
     protected $validator = CustomValidator::class;
 ```
 By default Ethereal uses its own `Kevupton\Ethereal\Validation\CustomValidator` class.
 
-###Custom Rules###
+### Custom Rules
 Ethereal comes with a few custom validation rules. 
 
-##**Relationships**##
+## Relationships
 The Ethereal model handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
-###<a id="rel-example">Example</a>###
+
+### <a id="rel-example">Example</a>
 
 ```php
     public static $relationsData = array(
@@ -88,7 +91,7 @@ The Ethereal model handles relationships a little bit differently. Instead of cr
     );
 ```
 
-###<a id="rel-arguments">Arguments</a>####
+### <a id="rel-arguments">Arguments</a>
 A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
 
 ```php
@@ -107,7 +110,7 @@ A complete list of example relationships can be found below. It is basically the
     )
 ```
 
-###Custom Has Many Through####
+### Custom Has Many Through
 This function has been added to enable a relationships between two tables on a dual primary key basis. Take this table structure example.
 ```
 game
@@ -126,7 +129,8 @@ player_games
 
 This relationship will allow a `player` to retrieve all the `games` played directly through a joiner table. 
 
-##**Events**##
+## Events
+
 Ethereal will call specific functions when certain events are fired.
 
 - **beforeSave**
@@ -134,14 +138,15 @@ Ethereal will call specific functions when certain events are fired.
 - **beforeCreate**
 - **afterCreate**
 
-###Example###
+### Example
 ```php
     public function beforeSave() {
         /** Code goes here... */
     }
 ```
 
-##**In Action**##
+## In Action
+
 ```php
 <?php namespace My\Example\Namespace;
 
