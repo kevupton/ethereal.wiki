@@ -145,13 +145,14 @@ There is an utility function you can use to build all the resource routes:
 function lumen_resource($app, $prefix, $group, $controller, array $list = [], array $except = [], $require_id = true):
 ```
 
-for example, by adding this function to `routes\web.php` file
+for example, by adding this function to your routes files:
 
 ```php
+// routes\web.php
 lumen_resource($router, 'v1/user', 'v1.users', 'App\Http\Controllers\User\UsersController');
 ```
 
-you get this routes
+will produce the following routes:
 
 | Verb   | Path                                        | NamedRoute                   | Controller                                                         | Action         | Middleware       |
 |--------|---------------------------------------------|------------------------------|--------------------------------------------------------------------|----------------|------------------|
