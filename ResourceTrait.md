@@ -1,4 +1,4 @@
-#**ResourceTrait**#
+## ResourceTrait
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
 - [Requirements](#requirements)
@@ -9,7 +9,7 @@ The resource trait is an extension to the Laravel Controller resource, allowing 
   - [Main Logic](#main-logic)
   - [Error Messages](#error-messages)
 
-##*Requirements*##
+## Requirements
 The **ResourceTrait** requires the [JsonTrait](#json)
 Example: (Added to the base controller which is extended by the resource controller)
 ```php
@@ -25,13 +25,13 @@ class BaseController extends Controller
     use JsonTrait;
 }
 ```
-##*Implementation*##
+## Implementation
 An example implementation would be as follows:
-#####Define the Route#####
+### Define the Route
 ```php
     Route::resource('product', 'ProductController']);
 ```
-#####Define a parent Controller(optional)######
+### Define a parent Controller(optional)
 ```php
 <?php
 
@@ -58,7 +58,7 @@ class ResourceController extends BaseController
 ```
 Create a simple resource controller which defines resource functionality. By default the **ResourceTrait** requires a `getClass()` method which returns the class to use for the CRUD.
 
-#####Define your Controller#####
+### Define your Controller
 Then just extend the `ResourceController.php` on each use:
 ```php
 <?php
@@ -74,9 +74,12 @@ class ProductController extends ResourceController
 }
 ```
 
-##*Advanced Usage*##
+## Advanced Usage
+
 All methods correspond with the [Laravel Restfull Resource](https://laravel.com/docs/5.1/controllers#restful-resource-controllers).
-#####Events#####
+
+### Events
+
 There are two main events that fire on each resource method. These are:
 - **before{Method}**
 - **after{Method}**
@@ -105,9 +108,9 @@ class ProductController extends ResourceController
     }
 }
 ```
-#####Repositories#####
+## Repositories
 
-#####Main Logic#####
+### Main Logic
 Modifying the main logic which runs each method.
 Create a method called **{method}Main** and place the logic in there.
 
@@ -117,8 +120,27 @@ Create a method called **{method}Main** and place the logic in there.
     }
 ```
 
-#####Error Messages#####
+### Error Messages
 Creating custom error messages.
 ```php
 
+```
+
+## Lumen
+
+you can use this helper to build the resource routes:
+
+```php
+/**
+* Creates a bunch of resource routes which link to the specified controller.
+*
+* @param $app Laravel\Lumen\Application application instance to run the methods on.
+* @param $prefix string the prefix of the application URL.
+* @param $group string the id of the base route
+* @param $controller string the controller class location to use.
+* @param array $list the list of resources to use
+* @param array $except the list of resources not to use
+* @param bool $require_id
+*/
+function lumen_resource($app, $prefix, $group, $controller, array $list = [], array $except = [], $require_id = true):
 ```
