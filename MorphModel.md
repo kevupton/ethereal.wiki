@@ -1,4 +1,4 @@
-# MorphModel
+
 This model is one of the cooler classes within the Ethereal package. 
 
 - [How it Works](#how-it-works)
