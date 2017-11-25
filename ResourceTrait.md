@@ -128,7 +128,7 @@ Creating custom error messages.
 
 ## Lumen
 
-you can use this helper to build the resource routes:
+There is an utility function you can use to build all the resource routes:
 
 ```php
 /**
@@ -144,3 +144,21 @@ you can use this helper to build the resource routes:
 */
 function lumen_resource($app, $prefix, $group, $controller, array $list = [], array $except = [], $require_id = true):
 ```
+
+for example, by adding this function to `routes\web.php` file
+
+```php
+lumen_resource($router, 'v1/user', 'v1.users', 'App\Http\Controllers\User\UsersController');
+```
+
+you get this routes
+
+| Verb   | Path                                        | NamedRoute                   | Controller                                                         | Action         | Middleware       |
+|--------|---------------------------------------------|------------------------------|--------------------------------------------------------------------|----------------|------------------|
+| GET    | /v1/user                                    | v1.users.index               | App\Http\Controllers\User\UsersController                          | index          | cors             |
+| GET    | /v1/user/create                             | v1.users.create              | App\Http\Controllers\User\UsersController                          | create         | cors             |
+| POST   | /v1/user                                    | v1.users.store               | App\Http\Controllers\User\UsersController                          | store          | cors             |
+| GET    | /v1/user/{id}                               | v1.users.show                | App\Http\Controllers\User\UsersController                          | show           | cors             |
+| GET    | /v1/user/{id}/edit                          | v1.users.edit                | App\Http\Controllers\User\UsersController                          | edit           | cors             |
+| PUT    | /v1/user/{id}                               | v1.users.update              | App\Http\Controllers\User\UsersController                          | update         | cors             |
+| DELETE | /v1/user/{id}                               | v1.users.destroy             | App\Http\Controllers\User\UsersController                          | destroy        | cors             |
