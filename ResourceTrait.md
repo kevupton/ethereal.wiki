@@ -126,7 +126,7 @@ Creating custom error messages.
 
 ```
 
-## Lumen
+## missing Lumen resource route
 
 There is an utility function you can use to build all the resource routes:
 
