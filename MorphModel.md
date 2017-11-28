@@ -87,6 +87,8 @@ class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
     protected $morphTable = 'products'; //the name of the parent table
     protected $morphModel = Product::class; //the class of the parent table
 
+    public static $relationsData = [];
+
     // validation rules
     public static $rules = array(
         'dealer' => 'required',
