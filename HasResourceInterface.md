@@ -1,4 +1,3 @@
-## ResourceTrait
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
 - [Requirements](#requirements)
