@@ -3,10 +3,10 @@ The **HasDynamicRelationships** trait handles relationships a little bit differe
 ### <a id="rel-example">Example</a>
 
 ```php
-    public static $relationsData = array(
-        'country' => array(self::BELONGS_TO, Country::class, 'country_a2'),
-        'profile' => array(self::HAS_MANY, Profile::class),
-        'balances' => array(self::HAS_MANY, Balance::class),
+    public static $relationships = array(
+        'country' => [self::BELONGS_TO, Country::class, 'country_a2'],
+        'profile' => [self::HAS_MANY, Profile::class],
+        'balances' => [self::HAS_MANY, Balance::class],
     );
 ```
 
