@@ -45,23 +45,7 @@ To begin with we need to start with the `Product.php` class:
 
 use Kevupton\Ethereal\Models\Ethereal;
 
-class Product extends Ethereal {
-    // table name
-    protected $table = 'products';
-
-    // validation rules
-    public static $rules = array(
-        'name' => 'required',
-        'category' => 'required',
-        'price' => 'required|numeric',
-        'morph_id' => 'required|numeric',
-        'morph_type' => 'required'
-    );
-
-    // relationships
-    public static $relationsData = array(
-        'morph' => array(self::MORPH_TO),
-    );
+class Product extends Model {
 
     protected $fillable = array(
         'name', 'category', 'price', 'morph_id', 'morph_type'
@@ -78,19 +62,18 @@ Now lets create `Car.php` class:
 
 use Kevupton\Ethereal\Models\MorphModel;
 
-class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
-    // table name
-    protected $table = 'cars';
+class Car extends MorphModel {
 
     //MorphModel required fields
     protected $morphBy = 'morph'; //the table column that it is morphed on example morph_id morph_type
-    protected $morphTable = 'products'; //the name of the parent table
-    protected $morphModel = Product::class; //the class of the parent table
-
-    public static $relationsData = [];
+    protected $$morphClass = Product::class; //the class of the parent table
 
     // validation rules
+    // validating both the car and the product
     public static $rules = array(
+        'name' => 'required',
+        'category' => 'required',
+        'price' => 'required|numeric',
         'dealer' => 'required',
         'model' => 'required'
     );
@@ -102,7 +85,7 @@ class Car extends MorphModel { //Extends the MorphModel instead of Ethereal
 }
 ```
 
-The main fields in this example are: `$morphBy` `$morphTable` and `$morphModel`. These are the three properties that tell it where to link to.
+The main fields in this example are: `$morphBy` and `$morphClass`. These are the three properties that tell it where to link to.
 
 
 ## Usage
