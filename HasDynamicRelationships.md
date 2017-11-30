@@ -1,49 +1,54 @@
-The **HasDynamicRelationships** trait handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, Ethereal allows you to simply define them in a custom array. 
+The **HasDynamicRelationships** trait handles relationships a little bit differently. Instead of creating a function for each relationship like in the Laravel Model, **HasDynamicRelationships** allows you to define them in a `$relationships` array. 
 
-### <a id="rel-example">Example</a>
+### Example
+
+Note the class comments. These assist the IDE in knowing whats on the class.
 
 ```php
-    public static $relationships = array(
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * @property Country country
+ * @property Profile[] profiles
+ * @property Balance[] balances
+ * @method Relation country
+ * @method Relation profiles
+ * @method Relation balances
+ */
+class BaseModel extends Model implements RelationshipConstants
+{
+    use HasDynamicRelationships;
+
+    public $relationships = array(
         'country' => [self::BELONGS_TO, Country::class, 'country_a2'],
-        'profile' => [self::HAS_MANY, Profile::class],
+        'profiles' => [self::HAS_MANY, Profile::class],
         'balances' => [self::HAS_MANY, Balance::class],
     );
+
+}
 ```
 
-### <a id="rel-arguments">Arguments</a>
-A complete list of example relationships can be found below. It is basically the function name in the first field of the array, followed by the function arguments. 
+### RelationshipConstants
+Implement this interface to get access to all the constants
 
 ```php
-    array(
-        'relationship-name' => array(self::MORPH_TO, $name, $type, $id),
-        'relationship-name' => array(self::MORPH_MANY, $related, $name, $type, $id, $localKey),
-        'relationship-name' => array(self::MORPH_ONE, $related, $name, $type, $id, $localKey),
-        'relationship-name' => array(self::MORPH_TO_MANY, $related, $name, $table, $foreignKey, $otherKey, $inverse),
-        'relationship-name' => array(self::MORPH_BY_MANY, $related, $name, $table, $foreignKey, $otherKey),
-        'relationship-name' => array(self::BELONGS_TO, $related, $foreignKey, $otherKey, $relation),
-        'relationship-name' => array(self::BELONGS_TO_MANY, $related, $table, $foreignKey, $otherKey, $relation),
-        'relationship-name' => array(self::HAS_MANY, $related, $foreignKey, $localKey),
-        'relationship-name' => array(self::HAS_ONE, $related, $foreignKey, $localKey),
-        'relationship-name' => array(self::HAS_MANY_THROUGH, $related, $foreignKey, $localKey),
-        'relationship-name' => array(self::HAS_MANY_THROUGH_CUSTOM, $related, $foreignKey, $localKey),
-    )
+<?php
+
+namespace Kevupton\Ethereal\Models;
+
+interface RelationshipConstants
+{
+    const HAS_MANY = "hasMany";
+    const HAS_ONE = "hasOne";
+    const BELONGS_TO_MANY = "belongsToMany";
+    const BELONGS_TO = "belongsTo";
+    const MORPH_TO_MANY = "morphToMany";
+    const MORPH_BY_MANY = "morphByMany";
+    const MORPH_TO = "morphTo";
+    const MORPH_ONE = "morphOne";
+    const MORPH_MANY = "morphMany";
+    const HAS_MANY_THROUGH = 'hasManyThrough';
+    const HAS_MANY_THROUGH_CUSTOM = 'hasManyThroughCustom';
+}
 ```
-
-### Custom Has Many Through
-This function has been added to enable a relationships between two tables on a dual primary key basis. Take this table structure example.
-```
-game
-    id - integer
-    name - string
-
-player
-    id - integer
-    name - string
-
-player_games
-    game_id - integer
-    player_id - integer
-    played_at - date
-```
-
-This relationship will allow a `player` to retrieve all the `games` played directly through a joiner table. 
