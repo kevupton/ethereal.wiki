@@ -104,28 +104,14 @@ Example:
         'model' => 'Ford Falcon'
     );
 
+    // creates the two models
     $car = Car::create($input);
-    $car1 = new Car($input);
-    /**
-     * The MorphModel will merge the validation requirements of the parent
-     * and child then check if it passes.
-     */
-    if ($car1->save() || $car->hasErrors()) {
-        /**
-         * Passed on parent and child validation.
-         * Successfully created two database records. One in the Products table, then one in
-         * the car table.
-         */
-    } else {
-        /**
-         * The morph model will return the errors from both the Product model and
-         * Car model.
-         */
-        $errors = $car->errors();
-    }
 
+    $car->price = 10;
+    // saves the parent mode (because we only changed the parent model)
+    $car->save();
 ```
-If the action was a success this will have modified two database records at the same time. 
+
 
 ### Variables
 Accessing the attributes is as simple as requesting the name like a normal Laravel Model. 
@@ -134,21 +120,20 @@ Example:
 ```php
     $car = Car::find($id);
     
+    // accessing parent attribute
     $car->name;
-    //is equivalent as doing 
+    // accessing local attribute
     $car->dealer;
     
-    //the parent attributes are accessible by the child.
-    
+    // setting a parent attribute
     $car->name = 'tester'; 
-    $car->save(); // this will change the Product name field that is associated with that car.
 ```
 
 If you want to access the parent directly, all you have to do is use the class name as snakecase.
 Example:
 ```php
-    $car->product instanceof Product::class == true
+    ($car->product instanceof Product::class) == true
 
     //or if the name of the class had more than one word: 
-    $car->product_test instanceof ProductTest::class == true
+    ($car->product_test instanceof ProductTest::class) == true
 ``` 
