@@ -20,7 +20,7 @@ class Example
 
     public static function savedEventHandler (Example $model)
     {
-
+         // run when this model is saved
     }
 }
 
