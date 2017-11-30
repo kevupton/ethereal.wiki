@@ -10,7 +10,6 @@
  - [HasEventListeners](haseventlisteners)
  - [HasResourceInterface](hasresourceinterface)
  - [HasSingletonMethods](hassingletonmethods)
- - [HasTableColumns](hastablecolumns)
  - [HasValidation](hasvalidation)
 
 ### Packages
