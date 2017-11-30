@@ -1,6 +1,8 @@
 ## ResourceTrait
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
+At this point in time it is only usable with the [LaravelJsonResponse](https://github.com/kevupton/laravel-json-response) package.
+
 - [Requirements](#requirements)
 - [Implementation](#implementation)
 - [Advanced Usage](#advanced-usage)
