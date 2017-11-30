@@ -5,8 +5,8 @@ Find in detail the functionality of each specific class and how to use and imple
 ## Table of Contents
 
 ### Models
- - [Ethereal](ethereal)
- - [MorphModel](morphmodel)
+ - [Ethereal](ethereal) Model containing all traits
+ - [MorphModel](morphmodel) Model extending ethereal allowing a cool technology
 
 ### Traits
  - [HasAutoHydration](has-auto-hydration) Automatically fills your model with the request data
