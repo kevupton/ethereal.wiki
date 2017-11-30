@@ -45,8 +45,8 @@ To begin with we need to start with the `Product.php` class:
 
 use Kevupton\Ethereal\Models\Ethereal;
 
-class Product extends Model {
-
+class Product extends Model
+{
     protected $fillable = array(
         'name', 'category', 'price', 'morph_id', 'morph_type'
     );
@@ -62,15 +62,14 @@ Now lets create `Car.php` class:
 
 use Kevupton\Ethereal\Models\MorphModel;
 
-class Car extends MorphModel {
-
-    //MorphModel required fields
+class Car extends MorphModel 
+{
     protected $morphBy = 'morph'; //the table column that it is morphed on example morph_id morph_type
-    protected $$morphClass = Product::class; //the class of the parent table
+    protected $morphClass = Product::class; //the class of the parent table
 
     // validation rules
     // validating both the car and the product
-    public static $rules = array(
+    public $rules = array(
         'name' => 'required',
         'category' => 'required',
         'price' => 'required|numeric',
@@ -78,7 +77,6 @@ class Car extends MorphModel {
         'model' => 'required'
     );
 
-    // mass assignment white-list
     protected $fillable = array( 
         'dealer', 'model'    
     );
