@@ -1,8 +1,6 @@
 ## ResourceTrait
 The resource trait is an extension to the Laravel Controller resource, allowing for fully customizable CRUD, in only a couple lines.
 
-At this point in time it is only usable with the [LaravelJsonResponse](https://github.com/kevupton/laravel-json-response) package.
-
 - [Requirements](#requirements)
 - [Implementation](#implementation)
 - [Advanced Usage](#advanced-usage)
@@ -12,51 +10,49 @@ At this point in time it is only usable with the [LaravelJsonResponse](https://g
   - [Error Messages](#error-messages)
 
 ## Requirements
-The **ResourceTrait** requires the [JsonTrait](#json)
-Example: (Added to the base controller which is extended by the resource controller)
-```php
-<?php
 
-namespace App\Http\Controllers;
+ - The **HasResourceInterface** trait requires the [LaravelJsonResponse](https://github.com/kevupton/laravel-json-response) package.
 
-use Kevupton\Ethereal\Traits\Controller\JsonTrait;
-use Laravel\Lumen\Routing\Controller;
+**It is a requirement that the middleware of this package is implemented!**
+*(Please view the package for details on how to implement.)*
+ 
+ - This trait also requires the model to be an **[Ethereal](ethereal)** model. Otherwise validation will not work on `store` and `update`. (Alternatively you could just implement the [HasValidation](hasvalidation) trait on your model).
 
-class BaseController extends Controller
-{
-    use JsonTrait;
-}
-```
+
 ## Implementation
 An example implementation would be as follows:
-### Define the Route
-```php
-    Route::resource('product', 'ProductController']);
-```
+
 ### Define a parent Controller(optional)
 ```php
 <?php
 
 namespace App\Http\Controllers;
 
-use Kevupton\Ethereal\Traits\Controller\ResourceTrait;
+use Kevupton\Ethereal\Traits\HasResourceInterface;
 
-class ResourceController extends BaseController
+class ResourceController extends Controller
 {
-    protected $class;
-
-    use ResourceTrait;
-
-    /**
-     * Gets the current objects class
-     *
-     * @return string the Ethereal class name
-     */
-    function getClass()
-    {
-        return $this->class;
-    }
+    use HasResourceInterface;
 }
+```
+
+### Define the Child Controller
+
+```php
+
+namespace App\Http\Controllers;
+
+use App\TestA;
+
+class TestController extends ResourceController
+{
+    public static $class = TestA::class;
+}
+```
+
+### Define the Route
+```php
+\App\Http\Controllers\TestController::routes();
 ```
 Create a simple resource controller which defines resource functionality. By default the **ResourceTrait** requires a `getClass()` method which returns the class to use for the CRUD.
 
