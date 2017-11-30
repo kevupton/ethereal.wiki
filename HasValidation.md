@@ -1,5 +1,3 @@
-
-## Validation
 The **HasValidation** trait will handle all of your validation before any **saving** event. 
 It requires that you define a set of rules in your class.
 
