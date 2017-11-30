@@ -18,13 +18,13 @@ This is core class of the package. Extends Laravel Model package directly, provi
 ## Extending the Class
 Simply extend the Ethereal class instead of the Laravel Model class when creating your models.
 ```php
-    <?php namespace My\Namespace\Location;
+<?php namespace My\Namespace\Location;
 
-    use Kevupton\Ethereal\Models\Ethereal;
+use Kevupton\Ethereal\Models\Ethereal;
 
-    class Example extends Ethereal { 
+class Example extends Ethereal { 
 
-    }
+}
 ```
 
 
