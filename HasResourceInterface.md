@@ -3,10 +3,6 @@ The resource trait is an extension to the Laravel Controller resource, allowing 
 - [Requirements](#requirements)
 - [Implementation](#implementation)
 - [Advanced Usage](#advanced-usage)
-  - [Events](#events)
-  - [Repositories](#repositories)
-  - [Main Logic](#main-logic)
-  - [Error Messages](#error-messages)
 
 ## Requirements
 
