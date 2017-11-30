@@ -1,4 +1,4 @@
-#**Ethereal**#
+The main class which contains all of the custom traits.
 
 - [Extending the Class](#extending-the-class)
 - [Validation](#validation)
